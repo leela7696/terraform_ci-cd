@@ -25,7 +25,7 @@ pipeline {
             }
         }
 stage('Terraform Validate') {
-steps {
+        steps {
                 sh 'terraform validate'
             }
         }
