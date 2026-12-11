@@ -68,6 +68,7 @@ pipeline {
             }
         }
 
+
         stage('Terraform Apply') {
             steps {
                 withCredentials([
