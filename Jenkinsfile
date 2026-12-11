@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -23,8 +24,11 @@ pipeline {
         stage('Terraform Init') {
             steps {
                 withCredentials([
-                    [$class: 'AmazonWebServicesCredentialsBinding',
-                     credentialsId: 'vinay']
+                    usernamePassword(
+                        credentialsId: 'vinay',
+                        usernameVariable: 'AWS_ACCESS_KEY_ID',
+                        passwordVariable: 'AWS_SECRET_ACCESS_KEY'
+                    )
                 ]) {
                     sh 'terraform init'
                 }
@@ -46,8 +50,11 @@ pipeline {
         stage('Terraform Plan') {
             steps {
                 withCredentials([
-                    [$class: 'AmazonWebServicesCredentialsBinding',
-                     credentialsId: 'vinay']
+                    usernamePassword(
+                        credentialsId: 'vinay',
+                        usernameVariable: 'AWS_ACCESS_KEY_ID',
+                        passwordVariable: 'AWS_SECRET_ACCESS_KEY'
+                    )
                 ]) {
                     sh 'terraform plan -out=tfplan'
                 }
@@ -64,8 +71,11 @@ pipeline {
         stage('Terraform Apply') {
             steps {
                 withCredentials([
-                    [$class: 'AmazonWebServicesCredentialsBinding',
-                     credentialsId: 'vinay']
+                    usernamePassword(
+                        credentialsId: 'vinay',
+                        usernameVariable: 'AWS_ACCESS_KEY_ID',
+                        passwordVariable: 'AWS_SECRET_ACCESS_KEY'
+                    )
                 ]) {
                     sh 'terraform apply -auto-approve tfplan'
                 }
