@@ -24,7 +24,7 @@ pipeline {
                 sh 'terraform fmt -check -recursive'
             }
         }
-stage('Terraform Validate’) {
+stage('Terraform Validate') {
 steps {
                 sh 'terraform validate'
             }
