@@ -60,14 +60,6 @@ pipeline {
             }
         }
 
-        stage('Approval') {
-            steps {
-                input message: 'Do you want to deploy infrastructure to AWS?',
-                      ok: 'Deploy'
-            }
-        }
-
-
         stage('Terraform Apply') {
             steps {
                 withCredentials([
