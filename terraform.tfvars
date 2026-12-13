@@ -1,1 +1,1 @@
-ami_id = "ami-0854c9e11e58609b3"
+ami_id = "ami-06071c9809899e1e1"
